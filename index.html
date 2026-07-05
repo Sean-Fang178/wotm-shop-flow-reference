@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>行動美術館｜購物流程參考原型</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="go('browse')">
+      <span class="brand-mark">WOTM</span>
+      <span>行動美術館｜購物流程參考</span>
+    </div>
+    <nav>
+      <button onclick="go('browse')">商品瀏覽</button>
+      <button onclick="go('cart')">購物車 <span id="cartCount">0</span></button>
+      <button onclick="go('lookup')">訂單查詢</button>
+      <button onclick="go('home')">返回主網站</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page">
+      <div class="panel hero">
+        <p class="tag">低精度流程原型</p>
+        <h1>購物介面流程參考</h1>
+        <p>這不是正式視覺設計，只用來確認購物流程、頁面內容、按鈕功能與訂單查詢邏輯。</p>
+        <div class="actions">
+          <button class="primary" onclick="go('browse')">開始逛逛</button>
+          <button onclick="go('lookup')">查詢訂單</button>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div>商品瀏覽</div>
+        <span>→</span>
+        <div>商品資訊</div>
+        <span>→</span>
+        <div>購物車</div>
+        <span>→</span>
+        <div>填寫資料</div>
+        <span>→</span>
+        <div>確認訂單</div>
+        <span>→</span>
+        <div>付款</div>
+        <span>→</span>
+        <div>完成</div>
+      </div>
+    </section>
+
+    <section id="browse" class="page active">
+      <div class="page-head">
+        <div>
+          <p class="tag">01 商品瀏覽</p>
+          <h1>商品瀏覽頁</h1>
+          <p>商品呈現方式可再設計，這裡只確認每個商品需要有圖片、名稱、價格、狀態與點擊行為。</p>
+        </div>
+        <button onclick="go('lookup')">訂單查詢</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="product" class="page">
+      <button class="back" onclick="go('browse')">← 返回商品瀏覽</button>
+      <div class="product-detail">
+        <div class="image-box" id="detailImage"></div>
+        <div class="panel">
+          <p class="tag">02 商品資訊</p>
+          <h1 id="detailName"></h1>
+          <p class="price" id="detailPrice"></p>
+          <p id="detailIntro"></p>
+
+          <div class="info-list">
+            <div><b>商品狀態</b><span id="detailStatus"></span></div>
+            <div><b>材質</b><span id="detailMaterial"></span></div>
+            <div><b>合作創作者</b><span id="detailArtist"></span></div>
+            <div><b>出貨說明</b><span id="detailShipping"></span></div>
+          </div>
+
+          <label class="field">
+            <span>規格</span>
+            <select id="variantSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>數量</span>
+            <input id="qtyInput" type="number" min="1" value="1" />
+          </label>
+
+          <div id="productNotice" class="notice"></div>
+
+          <div class="actions">
+            <button class="primary" onclick="addCurrentToCart()">加入購物車</button>
+            <button onclick="buyNow()">立即購買</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cart" class="page">
+      <div class="page-head">
+        <div>
+          <p class="tag">03 購物車</p>
+          <h1>購物車</h1>
+          <p>確認商品、規格、數量、金額，接著前往結帳。</p>
+        </div>
+      </div>
+
+      <div id="cartContent"></div>
+    </section>
+
+    <section id="checkout" class="page">
+      <button class="back" onclick="go('cart')">← 返回購物車</button>
+      <div class="page-head">
+        <div>
+          <p class="tag">04 購買資料</p>
+          <h1>填寫購買資料</h1>
+          <p>不需要會員登入，使用者直接填寫購買與收件資料。</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field"><span>購買者姓名 *</span><input id="buyerName" value="王小明" /></label>
+        <label class="field"><span>手機號碼 *</span><input id="buyerPhone" value="0912345678" /></label>
+        <label class="field"><span>Email *</span><input id="buyerEmail" value="test@example.com" /></label>
+        <label class="field"><span>收件人姓名 *</span><input id="receiverName" value="王小明" /></label>
+        <label class="field"><span>收件人電話 *</span><input id="receiverPhone" value="0912345678" /></label>
+        <label class="field full"><span>收件地址 *</span><input id="address" value="新北市板橋區範例路 100 號" /></label>
+        <label class="field"><span>配送方式 *</span>
+          <select id="shippingMethod">
+            <option>宅配</option>
+            <option>超商取貨</option>
+            <option>展覽現場取貨</option>
+          </select>
+        </label>
+        <label class="field"><span>付款方式 *</span>
+          <select id="paymentMethod">
+            <option>信用卡</option>
+            <option>ATM／銀行轉帳</option>
+            <option>行動支付</option>
+          </select>
+        </label>
+        <label class="field"><span>發票資訊</span><input id="invoice" value="個人電子發票" /></label>
+        <label class="field full"><span>訂單備註</span><textarea id="note" placeholder="可留空"></textarea></label>
+      </div>
+
+      <div id="checkoutError" class="notice error hidden"></div>
+      <div class="actions">
+        <button onclick="go('cart')">返回購物車</button>
+        <button class="primary" onclick="validateCheckout()">下一步確認訂單</button>
+      </div>
+    </section>
+
+    <section id="confirm" class="page">
+      <button class="back" onclick="go('checkout')">← 修改購買資料</button>
+      <div class="page-head">
+        <div>
+          <p class="tag">05 訂單確認</p>
+          <h1>確認訂單</h1>
+          <p>送出前讓使用者再次確認商品、金額、收件與付款資料。</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2>商品內容</h2>
+          <div id="confirmItems"></div>
+        </div>
+        <div class="panel">
+          <h2>購買資料</h2>
+          <div id="confirmInfo" class="info-list"></div>
+          <div class="actions">
+            <button onclick="go('checkout')">修改資料</button>
+            <button class="primary" onclick="go('payment')">確認訂單並付款</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="payment" class="page">
+      <button class="back" onclick="go('confirm')">← 返回訂單確認</button>
+      <div class="panel payment-card">
+        <p class="tag">06 付款</p>
+        <h1>付款頁</h1>
+        <p>這裡只示範付款流程狀態，實際付款方式可由工程串接金流。</p>
+        <div class="info-list">
+          <div><b>付款方式</b><span id="payMethodText">信用卡</span></div>
+          <div><b>訂單金額</b><span id="payTotalText">NT$ 0</span></div>
+          <div><b>付款狀態</b><span id="payStatus">尚未付款</span></div>
+        </div>
+        <div id="paymentNotice" class="notice"></div>
+        <div class="actions">
+          <button onclick="simulatePaymentFail()">模擬付款失敗</button>
+          <button class="primary" onclick="completeOrder()">模擬付款成功</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="complete" class="page">
+      <div class="panel hero">
+        <p class="tag">07 訂單完成</p>
+        <h1>訂單已成立</h1>
+        <p>請保留訂單編號。之後可用「訂單編號＋購買時 Email／手機」查詢付款與物流進度。</p>
+        <div class="order-number" id="completedOrderNo">WOTM000000</div>
+        <div class="actions">
+          <button class="primary" onclick="openCreatedOrder()">查看訂單</button>
+          <button onclick="go('browse')">繼續逛逛</button>
+          <button onclick="go('home')">返回行動美術館網站</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lookup" class="page">
+      <div class="page-head">
+        <div>
+          <p class="tag">08 非會員訂單查詢</p>
+          <h1>訂單查詢</h1>
+          <p>使用者不登入，也可以查詢訂單與物流進度。</p>
+        </div>
+      </div>
+
+      <div class="panel lookup-card">
+        <label class="field"><span>訂單編號</span><input id="lookupOrderNo" value="WOTM20260704001" /></label>
+        <label class="field"><span>購買時手機或 Email</span><input id="lookupKey" value="test@example.com" /></label>
+        <div id="lookupError" class="notice error hidden"></div>
+        <div class="actions">
+          <button class="primary" onclick="lookupOrder()">查詢訂單</button>
+          <button onclick="showLookupFail()">模擬查無訂單</button>
+          <button onclick="go('browse')">返回商品瀏覽</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="orderDetail" class="page">
+      <button class="back" onclick="go('lookup')">← 返回訂單查詢</button>
+      <div class="page-head">
+        <div>
+          <p class="tag">09 訂單與物流進度</p>
+          <h1>訂單詳細資料</h1>
+          <p>這個頁面同時支援訂單查詢結果與購買完成後查看訂單。</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2>訂單狀態</h2>
+          <div class="timeline" id="orderTimeline"></div>
+        </div>
+        <div class="panel">
+          <h2>訂單資料</h2>
+          <div class="info-list" id="orderInfo"></div>
+          <div class="actions" id="orderActions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empty" class="page">
+      <div class="panel hero">
+        <p class="tag">狀態示範</p>
+        <h1>空狀態／錯誤狀態</h1>
+        <p id="emptyText">目前沒有資料。</p>
+        <div class="actions">
+          <button onclick="go('browse')">返回商品瀏覽</button>
+          <button onclick="go('lookup')">回到訂單查詢</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>此原型僅供流程、按鈕與介面參考，不代表最終視覺設計。</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
